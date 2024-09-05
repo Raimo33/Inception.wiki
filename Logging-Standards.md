@@ -43,7 +43,11 @@ services:
 
   fluentd:
     volumes:
-      - /path/to/vsftpd/logs:/var/log/vsftpd
-      - /path/to/mariadb/logs:/var/log/mariadb
+      - vsftpd_logs:/var/log/vsftpd
+      - mariadb_logs:/var/log/mariadb
     # Fluentd configuration will parse logs from these directories and handle them accordingly.
+
+volumes:
+  vsftpd_logs:
+  mariadb_logs:
 
